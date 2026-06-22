@@ -1,0 +1,49 @@
+<div class="table-container">
+  <!-- Search field for filtering -->
+  <mat-form-field class="search-field">
+    <input matInput (keyup)="applyFilter($event)" placeholder="Search tax slabs" #input>
+  </mat-form-field>
+
+  <!-- Table container -->
+  <div class="mat-elevation-z8">
+    <div class="table-responsive">
+      <table mat-table [dataSource]="dataSource" matSort class="responsive-table">
+
+        <ng-container matColumnDef="lowerRange">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header> Amount Range </th>
+          <td mat-cell *matCellDef="let row">
+            {{ row.lowerRange | currency }} -
+            {{ row.upperRange === 2147483647 ? 'UP' : (row.upperRange | currency) }}
+          </td>
+
+        </ng-container>
+
+
+        <ng-container matColumnDef="taxPercentage">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header> Percentage </th>
+          <td mat-cell *matCellDef="let row"> {{ row.taxPercentage }}%</td>
+        </ng-container>
+        <ng-container matColumnDef="action">
+          <th mat-header-cell *matHeaderCellDef> Actions</th>
+          <td mat-cell *matCellDef="let element">
+            <button mat-icon-button color="primary" (click)="modifyTax(element)">
+              <mat-icon>edit</mat-icon>
+            </button>
+          </td>
+        </ng-container>
+
+        <!-- Header and Row for the table -->
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+      </table>
+    </div>
+
+    <!-- Message when no matching data found -->
+    <div *ngIf="dataSource.filteredData.length === 0" class="no-data-row">
+      <p>No data matching the filter "{{ input.value }}"</p>
+    </div>
+
+    <!-- Pagination controls -->
+    <mat-paginator [pageSizeOptions]="[5, 10, 25, 100]" aria-label="Select page of tax slabs"></mat-paginator>
+  </div>
+</div>

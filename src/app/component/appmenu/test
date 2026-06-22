@@ -1,0 +1,60 @@
+generateUserListPDF():void{
+    if(!this.dataSourceUserList || this.dataSourceUserList.length ===0){
+       this.notify.warning('No data available.')
+       console.log("noooo")
+       return ;
+
+    }
+    const dataTable = this.createUserListSummaryTable(
+        this.dataSourceUserList
+    );
+    const documentDefinition = {
+        content: [
+            {
+                text: `Generated On : `,
+                style: 'default',
+            },
+            { text: `User Account Review Report`, style: 'header1' },
+
+            { stack: dataTable, margin: [0, 5, 0, 20] },
+        ],
+        footer: this.createFooter,
+        styles: this.getStyles(),
+    };
+    pdfMake.createPdf(documentDefinition).open();
+}
+
+
+private createUserListSummaryTable( data : any[]):any[]{
+    const datatable = [];
+    const rows =data.map((item)=> {
+        return this.fieldsToDisplayUserList.map((field)=>({
+            text: item[field]||'',
+            fontSize:CONTENT_FONT_SIZE,
+            alignment: this.leftAlignedFields.includes(field)
+                ? 'left'
+                : 'center',
+        }));
+    });
+    datatable.push({
+        table: {
+            headerRows: 1,
+            widths: ['*', '*', '*', '*', '*', '*'],
+            body: [
+                [
+                    { text: 'User Full Name', style: 'columnheader' },
+                    { text: 'Email', style: 'columnheader' },
+                    { text: 'Branch', style: 'columnheader' },
+                    { text: 'Department', style: 'columnheader' },
+                    { text: 'Role', style: 'columnheader' },
+                    { text: 'Last Login', style: 'columnheader' },
+
+                ],
+                ...rows,
+            ],
+        },
+        layout: 'lightHorizontalLines',
+    });
+
+    return datatable;
+}

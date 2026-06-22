@@ -1,0 +1,8 @@
+<h2 id="lbl_confirmUpdate" mat-dialog-title>Confirm {{ data.header }}</h2>
+<mat-dialog-content>
+  <p>{{ data.message }}</p>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button id="btn_popUpCancel" mat-button (click)="onCancel()">{{ data.cancelText || 'Cancel' }}</button>
+  <button id="btn_popUpUpdateConfirm" mat-button color="warn" (click)="onConfirm()">{{ data.confirmText || 'Confirm' }}</button>
+</mat-dialog-actions>

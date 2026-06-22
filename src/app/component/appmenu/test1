@@ -1,0 +1,44 @@
+fieldsToTransactionSummaryDisplay = [
+		'customerCode',
+		'name',
+		'woType',
+		'requestNo',
+		'lastTransactionDate',
+		'docketNo',
+		'deliveryLocation',
+		'cartonCount',
+	];
+
+    {
+        "userId": "79",
+        "userName": "TLRS",
+        "userFullName": "TLRS",
+        "empId": "00000",
+        "appId": "0",
+        "lastLoginDate": "9/27/2022 9:53:26 PM",
+        "passwordLockedDate": "1/1/1900 12:00:00 AM",
+        "userRoleId": "0",
+        "active": "True",
+        "deleted": "False",
+        "email": "sathya.siriwardana@transnational-grp.com",
+        "loginAttempts": "0",
+        "customerCode": "401000",
+        "type": "Customer Portal",
+        "authorizationId": "15577",
+        "customerPortalRole": "1",
+        "depId": "2",
+        "branchId": "2",
+        "departmentName": "",
+        "branchName": "Kottawa",
+        "roleName": "Administrators"
+    },
+
+    {
+        userFullName
+        email
+        branchName
+        departmentName
+        roleName
+        lastLoginDate
+        Branch
+    }

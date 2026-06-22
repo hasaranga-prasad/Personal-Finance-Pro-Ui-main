@@ -1,0 +1,71 @@
+<div class="block container mx-auto p-10">
+  <h1 id="lbl_generateIITReport">Dashboard</h1>
+
+  <div class="filter-container">
+    <label for="year">Filter by Year:</label>
+    <select id="year" [(ngModel)]="selectedYear" (change)="loadChartData()" style="margin:auto" class="block bg-white border border-gray-300 rounded-md w-30 px-4 py-2 mt-2">
+      <option *ngFor="let year of years" [value]="year">{{ year }}</option>
+    </select>
+  </div>
+
+
+  <!-- Charts can remain below this section -->
+  <div class="charts-container">
+    <!-- Add your chart components here -->
+  </div>
+
+  <div class="flex w-full">
+
+    <div class="w-1/3 px-8 py-8">
+      <label class="title-chart">Total Expenses (LKR)</label>
+      <div>
+        <canvas
+          baseChart
+          [datasets]="chartDataExpenses"
+          [labels]="chartLabelsExpenses"
+          [options]="chartOptionsExpenses"
+          style="height: 300px; width: auto;">
+        </canvas>
+      </div>
+    </div>
+
+    <div class="w-1/3 px-8 py-8">
+      <label class="title-chart">Total Income (LKR)</label>
+      <div>
+        <canvas
+          baseChart
+          [datasets]="chartDataIncome"
+          [labels]="chartLabelsIncome"
+          [options]="chartOptionsIncome"
+          style="height: 300px; width: auto;">
+        </canvas>
+      </div>
+    </div>
+
+    <div class="w-1/3 px-8 py-8">
+      <label class="title-chart">Income vs Expenses (LKR)</label>
+      <div>
+        <canvas
+          baseChart
+          [datasets]="chartDataIncomeExpenses"
+          [labels]="chartLabelsIncomeExpenses"
+          [options]="chartOptionsIncomeExpenses"
+          style="height: 300px; width: auto;"
+          [type]="'pie'">
+        </canvas>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+

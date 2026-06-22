@@ -1,0 +1,26 @@
+.a-o-i {
+  font-size: 30px;
+  font-weight: 600;
+  margin-top: 0;
+}
+.a-o-i-t {
+  @extend .a-o-i;
+  font-size: 25px;
+  padding: 15px;
+  border-bottom: 1px solid lightgray;
+}
+
+.o-c {
+  text-align: center;
+  display: flex;
+  display: -webkit-flex;
+  height: 50vh;
+  justify-content: center;
+  align-items: center;
+}
+
+.s-t {
+  font-size: 16px;
+  font-weight: 600;
+}
+

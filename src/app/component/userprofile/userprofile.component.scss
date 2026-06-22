@@ -1,0 +1,61 @@
+/* profile-card.component.css */
+
+/* Add some padding and a shadow effect to the card */
+.profile-card {
+  width: 100%;
+  max-width: 500px;
+  margin: 20px auto;
+  padding: 20px;
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  background-color: #fff;
+}
+
+/* Header styles */
+.card-header {
+  text-align: center;
+  background-color: #3f51b5;
+  color: white;
+  padding: 16px 0;
+}
+
+.card-header .mat-card-title {
+  font-size: 24px;
+  font-weight: bold;
+}
+
+/* Card content styling */
+.card-content {
+  margin-top: 20px;
+  font-size: 16px;
+}
+
+/* Styling for profile item containers */
+.profile-item {
+  display: flex;
+  align-items: center;
+  margin: 10px 0;
+}
+
+.profile-item mat-icon {
+  color: #3f51b5;
+  margin-right: 10px;
+}
+
+/* Label styling */
+.profile-item mat-label {
+  font-weight: 600;
+  color: #333;
+  margin-right: 8px;
+}
+
+/* Span text styling */
+.profile-item span {
+  font-size: 16px;
+  color: #555;
+}
+
+/* Divider styling */
+mat-divider {
+  margin: 10px 0;
+}

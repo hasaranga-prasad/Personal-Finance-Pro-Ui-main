@@ -1,0 +1,78 @@
+@if (showMenu) {
+  <div>
+    <mat-toolbar color="primary" class="mat-elevation-z8" >
+      <button mat-icon-button (click)="drawer.toggle()">
+        <mat-icon>menu</mat-icon>
+      </button>
+      <span><img src="assets/logo.png" style="width: 280px; cursor: pointer" routerLink="/home"></span>
+      <span class="example-spacer"></span>
+      <span style="display: flex; align-items: center; gap: 5px;">
+      <mat-icon>person</mat-icon>
+      <span id="lbl_loginUser">{{ loginUser }}</span>
+</span>
+
+
+      <button id="btn_dropDownHeader" mat-button [matMenuTriggerFor]="profile">
+        <mat-icon>arrow_drop_down</mat-icon>
+      </button>
+      <mat-menu #profile>
+        <button id="btn_userProfile" mat-menu-item routerLink="/profile">User Profile</button>
+        <button id="btn_changePassword" mat-menu-item routerLink="/updatepassword">Change Password</button>
+        <button id="btn_logout" mat-menu-item (click)="logout()">Logout</button>
+      </mat-menu>
+    </mat-toolbar>
+
+    <mat-drawer-container autosize>
+      <mat-drawer #drawer opened="true" mode="side" position="start">
+        <mat-nav-list>
+          <ng-container *ngFor="let item of menuList">
+
+            <!-- Parent Menu Item -->
+            <mat-list-item>
+              <button id="btn_menu_{{ item.name }}"
+                mat-button
+                [routerLink]="item.subMenus && item.subMenus.length > 0 ? null : ['/' + item.code]"
+                (click)="item.subMenus && item.subMenus.length > 0 ? toggleSubMenu(item.code) : null"
+              >
+                <mat-icon>{{ getIcon(item.code) }}</mat-icon>
+                {{ item.name }}
+                <mat-icon *ngIf="item.subMenus && item.subMenus.length > 0">
+                  {{ menuState[item.code] ? 'expand_less' : 'expand_more' }}
+                </mat-icon>
+              </button>
+            </mat-list-item>
+
+            <!-- Submenu Items -->
+            <mat-nav-list *ngIf="item.subMenus && item.subMenus.length > 0 && menuState[item.code]">
+              <mat-list-item *ngFor="let sub of item.subMenus">
+                <button mat-button [routerLink]="['/' + sub.code]" style="padding-left: 30px;">
+                  <mat-icon>subdirectory_arrow_right</mat-icon>
+                  {{ sub.name }}
+                </button>
+              </mat-list-item>
+            </mat-nav-list>
+
+          </ng-container>
+        </mat-nav-list>
+
+      </mat-drawer>
+
+      <mat-drawer-content>
+        <div style="text-align: center; min-height: 600px;">
+          <router-outlet></router-outlet>
+        </div>
+      </mat-drawer-content>
+    </mat-drawer-container>
+  </div>
+
+} @else {
+  <div class="main-container">
+    <div style="text-align: center; min-height: 600px;">
+      <app-header></app-header>
+      <router-outlet></router-outlet>
+    </div>
+    <app-footer class="footer"></app-footer>
+  </div>
+
+}
+

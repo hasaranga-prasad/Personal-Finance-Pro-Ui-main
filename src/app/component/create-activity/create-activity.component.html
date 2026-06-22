@@ -1,0 +1,158 @@
+
+<form [formGroup]="_activityForm" (ngSubmit)="proceedActivity()">
+  <mat-card>
+    <mat-card-header>
+      <h1 id="lbl_createActivityItemTitle">What would you like to add today? </h1>
+    </mat-card-header>
+    <mat-card-content>
+    <p class="sub-caption-form">Manage your finances effortlessly by entering your day-to-day expenses (big or small), logging your salaries, incentives, bonuses, or any other income, backdating entries as needed, and choosing a category and subcategory that suits each activity.
+    </p>
+      <table>
+        <tr>
+          <td>
+          <!-- Radio Button to Select Income/Expense -->
+          <mat-radio-group formControlName="type" (change)="onActivityTypeChange()" aria-label="Select an option">
+            <mat-radio-button id="radio_income-input" value="1" >Income</mat-radio-button>
+            <mat-radio-button id="radio_expense-input" value="2" >Expense</mat-radio-button>
+          </mat-radio-group>
+          </td>
+          <td>&nbsp;</td>
+          <td>
+      <span matTooltip="Select the type of the activity" aria-label="Icon with tooltip">
+      <mat-icon>info</mat-icon>
+      </span>
+          </td>
+        </tr>
+      </table>
+
+
+      <table>
+        <tr><td>&nbsp;</td><td>&nbsp;</td></tr>
+      </table>
+
+      <!-- Date Picker for Activity Date -->
+      <table style="width:100%">
+        <tr>
+          <td>Activity Date *</td>
+          <td></td>
+        </tr>
+        <tr>
+          <td style="width:97%">
+            <input
+              class="block bg-white border border-gray-300 rounded-md w-full px-4 py-2 mt-2"
+              type="date"
+              id="date"
+              formControlName="date"
+              [max]="maxDate">
+
+            <!--mat-form-field>
+              <mat-label>Choose a date</mat-label>
+              <input matInput [matDatepicker]="picker" formControlName="date">
+              <mat-hint>MM/DD/YYYY</mat-hint>
+              <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+              <mat-datepicker #picker></mat-datepicker>
+            </mat-form-field-->
+          </td>
+          <td style="width:5%">
+            <span matTooltip="Pick a date for your income or expense activity" aria-label="Icon with tooltip">
+             <mat-icon>info</mat-icon>
+            </span>
+          </td>
+        </tr>
+      </table>
+
+      <table>
+        <tr><td>&nbsp;</td><td>&nbsp;</td></tr>
+      </table>
+
+      <!-- Amount Input Field -->
+      <table style="width:100%">
+        <tr>
+          <td>Amount *</td>
+          <td></td>
+        </tr>
+        <tr>
+          <td style="width:97%">
+              <input type="number" formControlName="amount" id="txt_amount" placeholder="E.g. 2500" class="block bg-white border border-gray-300 rounded-md w-full px-4 py-2 mt-2" />
+          </td>
+          <td style="width:5%">
+            <span matTooltip="Value of the activity (how much you spent or earned" aria-label="Icon with tooltip">
+                <mat-icon>info</mat-icon>
+            </span>
+          </td>
+        </tr>
+      </table>
+
+      <table>
+        <tr><td>&nbsp;</td><td>&nbsp;</td></tr>
+      </table>
+
+      <!-- Category Dropdown -->
+      <table style="width:100%">
+        <tr>
+          <td>Category *</td>
+          <td></td>
+        </tr>
+        <tr>
+          <td style="width:97%">
+            <select id="select_category" formControlName="category" (change)="onCategoryChange()" class="block bg-white border border-gray-300 rounded-md w-full px-4 py-2 mt-2">
+              <option *ngFor="let category of categories" [value]="category.id">{{ category.name }}</option>
+            </select>
+        </td>
+          <td style="width:5%">
+          <span matTooltip="Select a category suits your current activity" aria-label="Icon with tooltip">
+            <mat-icon>info</mat-icon>
+          </span>
+          </td>
+        </tr>
+      </table>
+
+      <table>
+        <tr><td>&nbsp;</td><td>&nbsp;</td></tr>
+      </table>
+
+
+      <table style="width:100%">
+        <tr>
+          <td>Sub Category *</td>
+          <td></td>
+        </tr>
+        <tr>
+          <td style="width:97%">
+              <select id="select_subCategory" formControlName="subCategory" class="block bg-white border border-gray-300 rounded-md w-full px-4 py-2 mt-2">
+                <option *ngFor="let subCategory of subCategories" [value]="subCategory.id">{{ subCategory.name }}</option>
+              </select>
+          </td>
+          <td style="width:5%">
+            <span matTooltip="Select a sub category suits your current activity" aria-label="Icon with tooltip">
+              <mat-icon>info</mat-icon>
+            </span>
+          </td>
+        </tr>
+      </table>
+
+      <table>
+        <tr><td>&nbsp;</td><td>&nbsp;</td></tr>
+      </table>
+
+    </mat-card-content>
+    <mat-card-actions>
+      <div class="div-50">
+
+        <button id="btn_cancel" type="button" routerLink="/"
+                class="flex items-center justify-center w-full py-3  text-sm tracking-wide text-blue-500 capitalize transition-colors duration-300 transform border border-blue-500 rounded-md hover:bg-blue-900 hover:text-white focus:outline-none focus:ring focus:ring-blue-300 focus:ring-opacity-50">
+          Cancel
+        </button>
+
+
+      </div>
+      <div class="div-50">
+        <button id="btn_createActivity" type="submit" mat-raised-button color="primary" [disabled]="_activityForm.invalid">Create</button>
+      </div>
+      <!--div class="div-50">
+        <button mat-raised-button color="accent" (click)="_activityForm.reset()">Clear</button>
+      </div-->
+    </mat-card-actions>
+  </mat-card>
+
+</form>

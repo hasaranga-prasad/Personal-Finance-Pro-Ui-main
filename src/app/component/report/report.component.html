@@ -1,0 +1,155 @@
+<h1 style="margin-top:40px">Reports</h1>
+
+<table id="tbl-report-menu">
+  <td>Select Report:</td>
+  <td><a href="/reports"><b>IIT Report</b></a></td>
+  <td>/</td>
+  <td><a href="/other-reports">Income Report</a></td>
+  <td>/</td>
+  <td><a href="/other-reports2">Expenses Report</a></td>
+</table>
+
+
+<form [formGroup]="_reportForm" (ngSubmit)="proceedReportGenerate()">
+
+<mat-card>
+  <mat-card-header>
+    <h1 id="lbl_generateIITReport">Individual Income Tax (IIT) Report</h1>
+  </mat-card-header>
+  <mat-card-content>
+
+
+    <!-- Year Selection -->
+    <table style="width:100%">
+      <tr>
+        <td>Choose a year</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td style="width:97%">
+          <select formControlName="selectedYear" (change)="setDate()" class="block bg-white border border-gray-300 rounded-md w-full px-4 py-2 mt-2">
+            <option *ngFor="let year of years" [value]="year">
+              {{ year }}
+            </option>
+          </select>
+        </td>
+        <td style="width:5%">
+            <span matTooltip="Value of the activity (how much you spent or earned" aria-label="Icon with tooltip">
+                <mat-icon>info</mat-icon>
+            </span>
+        </td>
+      </tr>
+    </table>
+
+    <table>
+      <tr><td>&nbsp;</td><td>&nbsp;</td></tr>
+    </table>
+
+    <!-- Expenditure on Solar Panels Amount -->
+    <table style="width:100%">
+      <tr>
+        <td>Expenditure on Solar Panels (Max Rs. 600,000/-)</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td style="width:97%">
+          <input type="number" formControlName="expenditureSolarAmount" placeholder="0" class="block bg-white border border-gray-300 rounded-md w-full px-4 py-2 mt-2">
+        </td>
+        <td style="width:5%">
+          <span matTooltip="This amount should be calculated as per the Section 55 (g) of Inland Revenue (Amendment) Act No 10 of 2021" aria-label="Icon with tooltip">
+            <mat-icon>info</mat-icon>
+          </span>
+        </td>
+      </tr>
+    </table>
+
+    <table>
+      <tr><td>&nbsp;</td><td>&nbsp;</td></tr>
+    </table>
+
+    <!-- Tax Credit - T10 -->
+    <table style="width:100%">
+      <tr>
+        <td>Tax Credit - T10</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td style="width:97%">
+          <input type="number" formControlName="taxCreditT10" placeholder="0" class="block bg-white border border-gray-300 rounded-md w-full px-4 py-2 mt-2">
+        </td>
+        <td style="width:5%">
+          <span matTooltip="Amount of tax paid mentioned as part of the T-10 certificate issues by your employer" aria-label="Icon with tooltip">
+            <mat-icon>info</mat-icon>
+          </span>
+        </td>
+      </tr>
+    </table>
+
+    <table>
+      <tr><td>&nbsp;</td><td>&nbsp;</td></tr>
+    </table>
+
+
+    <!-- WHT Paid -->
+    <table style="width:100%">
+      <tr>
+        <td>WHT Paid as per the WHT Certificates</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td style="width:97%">
+          <input type="number" formControlName="whtPaid" placeholder="0" class="block bg-white border border-gray-300 rounded-md w-full px-4 py-2 mt-2">
+        </td>
+        <td style="width:5%">
+          <span matTooltip="WHT paid in total as per your bank statements. Contact your bank for more details." aria-label="Icon with tooltip">
+            <mat-icon>info</mat-icon>
+          </span>
+        </td>
+      </tr>
+    </table>
+
+    <table>
+      <tr><td>&nbsp;</td><td>&nbsp;</td></tr>
+    </table>
+
+    <!-- WHT Paid -->
+    <table style="width:100%">
+      <tr>
+        <td>Last Year Tax Credit</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td style="width:97%">
+          <input type="number" formControlName="lastYearTaxCredit" placeholder="0" class="block bg-white border border-gray-300 rounded-md w-full px-4 py-2 mt-2">
+        </td>
+        <td style="width:5%">
+          <span matTooltip="Last year tax credit" aria-label="Icon with tooltip">
+            <mat-icon>info</mat-icon>
+          </span>
+        </td>
+      </tr>
+    </table>
+
+    <table>
+      <tr><td>&nbsp;</td><td>&nbsp;</td></tr>
+    </table>
+
+  </mat-card-content>
+
+  <mat-card-actions>
+    <div class="div-50">
+      <button type="button" mat-raised-button color="accent" (click)="_reportForm.reset()" class="flex items-center justify-center w-full py-3  text-sm tracking-wide text-blue-500 capitalize transition-colors duration-300 transform border border-blue-500 rounded-md hover:bg-blue-900 hover:text-white focus:outline-none focus:ring focus:ring-blue-300 focus:ring-opacity-50">
+        Clear</button>
+    </div>
+    <div class="div-50">
+      <button type="submit" mat-raised-button color="primary" [disabled]="_reportForm.invalid">Generate Report</button>
+    </div>
+  </mat-card-actions>
+
+</mat-card>
+
+</form>
+
+
+
+

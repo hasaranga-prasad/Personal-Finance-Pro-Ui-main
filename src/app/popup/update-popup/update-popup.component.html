@@ -1,0 +1,123 @@
+<div class="block" id="ctrl_updatePopup">
+
+  <form [formGroup]="_activityForm" (ngSubmit)="proceedActivity()">
+    <mat-card>
+      <mat-card-header>
+        <h1 id="lbl_editActivityItemTitle">Update Activity</h1>
+      </mat-card-header>
+
+      <mat-card-content>
+        <p>Make changes to your activity.</p>
+
+        <mat-radio-group formControlName="type" (change)="onActivityTypeChange()" aria-label="Select an option">
+          <mat-radio-button id="radio_income-input" [value]="1">Income</mat-radio-button>
+          <mat-radio-button id="radio_expense-input" [value]="2">Expense</mat-radio-button>
+        </mat-radio-group>
+
+        <table style="width:100%">
+          <tr>
+            <td>Activity Date *</td>
+            <td></td>
+          </tr>
+          <tr>
+            <td style="width:97%">
+              <input
+                class="block bg-white border border-gray-300 rounded-md w-full px-4 py-2 mt-2"
+                type="date"
+                id="txt_dateActivity"
+                formControlName="date">
+            </td>
+            <td style="width:5%">
+            <span matTooltip="Pick a date for your income or expense activity" aria-label="Icon with tooltip">
+             <mat-icon>info</mat-icon>
+            </span>
+            </td>
+          </tr>
+        </table>
+
+        <table>
+          <tr><td>&nbsp;</td><td>&nbsp;</td></tr>
+        </table>
+
+
+        <table style="width:100%">
+          <tr>
+            <td>Amount *</td>
+            <td></td>
+          </tr>
+          <tr>
+            <td style="width:97%">
+              <input id="txt_amount" matInput type="number" formControlName="amount" placeholder="0" class="block bg-white border border-gray-300 rounded-md w-full px-4 py-2 mt-2">
+            </td>
+            <td style="width:5%">
+            <span matTooltip="Value of the activity (how much you spent or earned" aria-label="Icon with tooltip">
+                <mat-icon>info</mat-icon>
+            </span>
+            </td>
+          </tr>
+        </table>
+
+        <table>
+          <tr><td>&nbsp;</td><td>&nbsp;</td></tr>
+        </table>
+
+        <table style="width:100%">
+          <tr>
+            <td>Category *</td>
+            <td></td>
+          </tr>
+          <tr>
+            <td style="width:97%">
+              <select id="select_category" formControlName="category" (change)="onCategoryChange()" class="block bg-white border border-gray-300 rounded-md w-full px-4 py-2 mt-2">
+                <option *ngFor="let category of categories" [value]="category.id">{{ category.name }}</option>
+              </select>
+            </td>
+            <td style="width:5%">
+            <span matTooltip="Select a category suits your current activity" aria-label="Icon with tooltip">
+                <mat-icon>info</mat-icon>
+            </span>
+            </td>
+          </tr>
+        </table>
+
+        <table>
+          <tr><td>&nbsp;</td><td>&nbsp;</td></tr>
+        </table>
+
+        <table style="width:100%">
+          <tr>
+            <td>Sub Category *</td>
+            <td></td>
+          </tr>
+          <tr>
+            <td style="width:97%">
+              <select id="select_subCategory" formControlName="subCategory" class="block bg-white border border-gray-300 rounded-md w-full px-4 py-2 mt-2">
+                <option *ngFor="let subCategory of subCategories" [value]="subCategory.id">{{ subCategory.name }}</option>
+              </select>
+            </td>
+            <td style="width:5%">
+            <span matTooltip="Select a sub category suits your current activity" aria-label="Icon with tooltip">
+              <mat-icon>info</mat-icon>
+            </span>
+            </td>
+          </tr>
+        </table>
+
+        <table>
+          <tr><td>&nbsp;</td><td>&nbsp;</td></tr>
+        </table>
+
+
+
+      </mat-card-content>
+      <mat-card-actions>
+        <div class="div-50">
+          <button id="btn_clear" type="button"  (click)="onCancel()" class="flex items-center justify-center w-full py-3  text-sm tracking-wide text-blue-500 capitalize transition-colors duration-300 transform border border-blue-500 rounded-md hover:bg-blue-900 hover:text-white focus:outline-none focus:ring focus:ring-blue-300 focus:ring-opacity-50">Cancel</button>
+        </div>
+        <div class="div-50">
+          <button id="btn_update" type="submit" mat-raised-button color="primary" [disabled]="_activityForm.invalid" >Update</button>
+        </div>
+      </mat-card-actions>
+    </mat-card>
+  </form>
+</div>

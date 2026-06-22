@@ -1,0 +1,75 @@
+<div class="block container mx-auto p-10">
+
+  <h1>Your Finances</h1>
+
+  <hr />
+
+  <div class="filter-buttons"  style="align-items: center; width: 100%;">
+    <button id="btn_filterToday" mat-button (click)="applyDateFilter('today')">Today</button>
+    <button id="btn_filterYesterday" mat-button (click)="applyDateFilter('yesterday')">Yesterday</button>
+    <button id="btn_filterThisWeek" mat-button (click)="applyDateFilter('thisWeek')">This Week</button>
+    <button id="btn_filterThisMonth" mat-button (click)="applyDateFilter('thisMonth')">This Month</button>
+    <button id="btn_filterThisYear" mat-button (click)="applyDateFilter('thisYear')">This Year</button>
+    <button id="btn_filterClear" mat-button (click)="applyDateFilter('all')">Clear Filter</button>
+  </div>
+
+  <table style="width: 100%;">
+    <tr>
+      <td><input id="txt_searchActivity" matInput (keyup)="applyFilter($event)" placeholder="Search activity by date..." #input class="block bg-white border border-gray-300 rounded-md w-full px-4 py-3 mt-2">
+      </td>
+      <td><button id="btn_createActivity" type="button" routerLink="/createActivity" class="bg-blue-900 float-right w-96 px-4 py-3 tracking-wide text-white transition-colors transform rounded-md hover:bg-blue-800 focus:outline-none focus:bg-blue-400 focus:ring focus:ring-blue-300 focus:ring-opacity-50 flex justify-center items-center">
+        +Add Expense or Income
+      </button></td>
+    </tr>
+  </table>
+
+  <div class="mat-elevation-z8x ctrl-table-container">
+
+    <div class="table-responsive">
+      <table mat-table [dataSource]="dataSource" matSort class="responsive-table">
+        <ng-container matColumnDef="activityDate">
+          <th id="th_date" mat-header-cell *matHeaderCellDef mat-sort-header> Date</th>
+          <td mat-cell *matCellDef="let row"> {{ row.activityDate }}</td>
+        </ng-container>
+        <ng-container matColumnDef="amount">
+          <th id="th_amount" class="mat-align-right" mat-header-cell *matHeaderCellDef mat-sort-header style="text-align: right !important"> Amount</th>
+          <td mat-cell *matCellDef="let row" > {{ row.amount | currency:'LKR ' }}</td>
+        </ng-container>
+        <ng-container matColumnDef="type">
+          <th id="th_type" mat-header-cell *matHeaderCellDef mat-sort-header> Type</th>
+          <td mat-cell *matCellDef="let row"> {{ row.activityType.activityName }}</td>
+        </ng-container>
+        <ng-container matColumnDef="category">
+          <th id="th_category" mat-header-cell *matHeaderCellDef mat-sort-header> Category</th>
+          <td mat-cell *matCellDef="let row"> {{ row.category.categoryName }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="subCategory">
+          <th id="th_subCategory" mat-header-cell *matHeaderCellDef mat-sort-header> Subcategory</th>
+          <td mat-cell *matCellDef="let row"> {{ row.subCategory.subCategoryName }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="action">
+          <th id="th_actions" mat-header-cell *matHeaderCellDef> Actions</th>
+          <td mat-cell *matCellDef="let element">
+            <button id="td_btnModify" mat-icon-button color="primary" (click)="modifyActivity(element)">
+              <mat-icon>edit</mat-icon>
+            </button>
+            <button id="td_btnDelete" mat-icon-button color="warn" (click)="deleteActivity(element.id)">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr id="tr_datarow" mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+        <tr class="mat-row" *matNoDataRow>
+          <td class="mat-cell" colspan="5">No data matching the filter "{{ input.value }}"</td>
+        </tr>
+      </table>
+    </div>
+
+    <mat-paginator [pageSizeOptions]="[5, 10, 25, 100]" aria-label="Select page of activities"></mat-paginator>
+  </div>
+</div>

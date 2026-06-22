@@ -1,0 +1,68 @@
+<h1 style="margin-top:40px">Reports</h1>
+
+<table id="tbl-report-menu">
+    <td>Select Report:</td>
+    <td><a href="/reports">IIT Report</a></td>
+    <td>/</td>
+    <td><a href="/other-reports"><b>Income Report</b></a></td>
+    <td>/</td>
+    <td><a href="/other-reports2">Expenses Report</a></td>
+</table>
+
+<div class="filter-container">
+    <label for="year">Filter by Year:</label>
+    <select id="year" [(ngModel)]="selectedYear" (change)="loadReports()" style="margin:auto" class="block bg-white border border-gray-300 rounded-md w-30 px-4 py-2 mt-2">
+        <option *ngFor="let year of years" [value]="year">{{ year }}</option>
+    </select>
+</div>
+
+<mat-card>
+    <mat-card-header>
+        <h1 id="lbl_generateIITReport">Income Report</h1>
+    </mat-card-header>
+    <mat-card-content>
+
+<table id="tbl-report-list">
+    <thead>
+    <tr>
+        <th>Activity Date</th>
+        <th class="txt-align-left">Category</th>
+        <th class="txt-align-left">Subcategory</th>
+        <th class="txt-align-right">Amount</th>
+    </tr>
+    </thead>
+    <tbody>
+    <!-- Loop through the keys of the originalData object -->
+    <tr *ngFor="let key of objectKeys(originalData)">
+        <td *ngIf="isObject(originalData[key]); else simpleValue">
+            <!-- Display ActivityDate if it's an object -->
+            {{ originalData[key].ActivityDate || 'N/A' }}
+        </td>
+        <td *ngIf="isObject(originalData[key]); else simpleValue" class="txt-align-left">
+            <!-- Display Category if it's an object -->
+            {{ originalData[key].Category || 'N/A' }}
+        </td>
+        <td *ngIf="isObject(originalData[key]); else simpleValue" class="txt-align-left">
+            <!-- Display SubCategory if it's an object -->
+            {{ originalData[key].SubCategory || 'N/A' }}
+        </td>
+        <td *ngIf="isObject(originalData[key]); else simpleValue" class="txt-align-right">
+            <!-- Display Amount if it's an object -->
+            {{ originalData[key].Amount | currency:'LKR' + '  ':'symbol':'1.2-2':'en-US' }}
+        </td>
+        <ng-template #simpleValue>
+            <!-- Fallback for simple values -->
+            <td class="txt-align-right">{{ originalData[key] }}</td>
+        </ng-template>
+    </tr>
+    </tbody>
+    <tfoot>
+    <tr>
+        <td colspan="3" class="txt-align-right"><strong>Total:</strong></td>
+        <td class="txt-align-right"><strong>{{ totalAmount | currency:'LKR' + ' ':'symbol':'1.2-2':'en-US' }}</strong></td>
+    </tr>
+    </tfoot>
+
+</table>
+        </mat-card-content>
+</mat-card>

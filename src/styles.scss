@@ -1,0 +1,218 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+}
+
+mat-card {
+  margin: 2%;
+  text-align: left;
+  width: 50%;
+  margin-left: 25%;
+  border: 1px solid #ccc;
+}
+
+.mat-mdc-form-field {
+  width: 98%;
+  margin: 1%;
+}
+
+.mat-50 {
+  width: 48%;
+  margin: 1%;
+}
+
+.div-50 {
+  width: 48%;
+  margin: 1%;
+  display: inline;
+}
+
+.mat-mdc-raised-button{
+  width: 100%;
+}
+
+button{
+  margin: 2px;
+}
+
+.example-spacer{
+  flex: 1 1 auto;
+}
+
+.mat-mdc-raised-button[disabled].mat-mdc-button-disabled, .mat-mdc-raised-button.mat-mdc-button-disabled.mat-mdc-button-disabled, .mat-mdc-raised-button:not(:disabled) {
+  padding:24px 20px;
+}
+
+.mat-mdc-raised-button.mat-primary {
+  --mdc-protected-button-container-color: #1E3A8A;
+}
+
+.mat-tooltip {
+  background-color: #333 !important;
+  color: #fff !important;
+  font-size: 14px !important;
+  border-radius: 4px !important;
+  padding: 8px 16px !important;
+}
+
+.sub-caption-form {
+  font-size:1.2em;
+  padding:20px 0px;
+  color:#444;
+
+
+
+  margin-bottom:30px;
+  display: block;
+  border-bottom:1px solid #cecece;
+}
+
+.mat-mdc-card {
+  border-radius: var(--mdc-elevated-card-container-shape);
+  background-color: var(--mdc-elevated-card-container-color);
+  border-width: 0;
+  border-style: solid;
+  border-color: var(--mdc-elevated-card-container-color);
+  box-shadow: none !important; /* Set the box shadow to none */
+}
+
+.filter-buttons {
+  padding-top:15px;
+  padding-bottom:15px;
+}
+
+.filter-buttons button {
+  border:1px solid #111826;
+  border-radius: 30px;
+  padding:10px 20px;
+}
+
+.toast-container {
+  width:90%;
+}
+
+#toast-container .ngx-toastr {
+  position: relative;
+  overflow: hidden;
+  margin: 0 0 6px;
+  padding: 15px 15px 15px 50px;
+  width: 90%;
+  border-radius: 3px 3px 3px 3px;
+  background-position: 15px center;
+  background-repeat: no-repeat;
+  box-shadow: 0 0 12px #999999;
+  color: #FFFFFF;
+}
+.toast-title {
+  display:none;
+}
+
+.mat-toolbar.mat-primary {
+  --mat-toolbar-container-background-color: #111826;
+  --mat-toolbar-container-text-color: white;
+}
+
+.ctrl-table-container {
+  border:1px solid #cecece;
+  border-radius:5px;
+  background-color: #fff;
+  margin-top:20px;
+}
+
+.mat-mdc-paginator-outer-container {
+  margin-bottom:10px;
+}
+
+#ctrl_updatePopup .mat-mdc-card {
+  margin: 0% !important;
+  text-align: left;
+  width: 100% !important;
+  margin-left: 0% !important;
+  border: 0px solid #ccc;
+}
+
+.mat-mdc-table {
+  border-radius: 10px !important;
+}
+
+.table-responsive {
+  border-radius: 10px !important;
+}
+
+.ctrl-table-container th[_ngcontent-ng-c3363792276] {
+  /* background-color: black !important; */
+  color: #333;
+}
+
+/* charts */
+/* Container setup */
+.container-charts {
+  display: flex;            /* Enable flexbox */
+  justify-content: space-between; /* Even spacing between columns */
+  width: 100%;              /* Span full width */
+
+}
+
+/* Style for columns */
+.column {
+  flex: 1;                  /* Equal width for all columns */
+  margin: 0 10px;           /* Add spacing between columns */
+  text-align: center;       /* Center content within the column */
+  background-color: #f0f0f0; /* Light background for visibility */
+  padding: 20px;            /* Add some padding */
+  border: 1px solid #ccc;   /* Optional border */
+}
+
+/* Remove margins for the first and last column to fit within the container */
+.column:first-child {
+  margin-left: 0;
+}
+.column:last-child {
+  margin-right: 0;
+}
+
+.title-chart {
+  font-size: 1.2em;
+  font-weight: bold;
+  display: block;
+  margin-bottom: 15px;
+}
+
+#tbl-report-list {
+  width: 100%;
+  margin:auto;
+  border:1px solid #333;
+}
+
+#tbl-report-list th, #tbl-report-list td {
+  border:1px solid #333;
+  padding:5px;
+}
+
+.txt-align-left {
+  text-align: left;
+}
+
+.txt-align-right {
+  text-align: right;
+}
+
+/* report options menu */
+#tbl-report-menu {
+  margin:auto;
+}
+
+#tbl-report-menu td {
+  padding:20px;
+}
+
+
+

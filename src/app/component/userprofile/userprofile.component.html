@@ -1,0 +1,32 @@
+<mat-card class="profile-card">
+  <mat-card-header >
+    <h1>User Profile</h1>
+  </mat-card-header>
+
+  <mat-divider></mat-divider>
+
+  <mat-card-content class="card-content">
+    <div class="profile-item">
+      <mat-icon>account_circle</mat-icon>
+      <mat-label>Name:</mat-label>
+      <span id="lbl_name">{{ name }}</span>
+    </div>
+
+    <mat-divider></mat-divider>
+
+    <div class="profile-item">
+      <mat-icon>email</mat-icon>
+      <mat-label>Email:</mat-label>
+      <span id="lbl_email">{{ email }}</span>
+    </div>
+
+    <mat-divider></mat-divider>
+
+    <div class="profile-item">
+      <mat-icon>security</mat-icon>
+      <mat-label>Role:</mat-label>
+      <span id="lbl_role">{{ role }}</span>
+    </div>
+  </mat-card-content>
+</mat-card>
+
